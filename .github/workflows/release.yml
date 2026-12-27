@@ -74,16 +74,40 @@ jobs:
           Copy-Item $ffprobe.FullName dist/installer/ffprobe.exe
           Get-ChildItem dist/installer
 
+      - name: Install Inno Setup
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $paths = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe")
+          $iscc = $paths | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            Write-Host 'Inno Setup not found; installing with Chocolatey'
+            choco install innosetup -y --no-progress
+            $iscc = $paths | Where-Object { Test-Path $_ } | Select-Object -First 1
+          }
+          if (-not $iscc) {
+            Write-Host '::error::ISCC.exe not found after installing Inno Setup'
+            exit 1
+          }
+          Write-Host "ISCC=$iscc"
+          "ISCC=$iscc" | Out-File -FilePath iscc_path.txt -Encoding ascii
+
       - name: Build Windows installer (obs + ffmpeg)
         if: runner.os == 'Windows'
-        shell: bash
+        shell: pwsh
         run: |
-          choco install innosetup -y --no-progress
-          ISCC="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
-          if [ ! -f "$ISCC" ]; then ISCC="/c/Program Files/Inno Setup 6/ISCC.exe"; fi
-          ls -l "$ISCC"
-          "$ISCC" "/DAppVersion=${GITHUB_REF_NAME#v}" installer/obs-setup.iss
-          ls -l dist
+          $iscc = (Get-Content iscc_path.txt | Select-Object -First 1).Split('=', 2)[1]
+          $ver = $env:GITHUB_REF_NAME -replace '^v', ''
+          Get-ChildItem dist/installer
+          $output = & $iscc "/DAppVersion=$ver" installer/obs-setup.iss 2>&1 | Out-String
+          Write-Host $output
+          if ($LASTEXITCODE -ne 0) {
+            $msg = ($output -replace '\r?\n', ' | ')
+            if ($msg.Length -gt 900) { $msg = $msg.Substring($msg.Length - 900) }
+            Write-Host "::error::ISCC failed ($LASTEXITCODE): $msg"
+            exit 1
+          }
+          Get-ChildItem dist
 
       - name: Upload installer artifact
         if: runner.os == 'Windows'
