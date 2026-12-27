@@ -1,0 +1,6 @@
+[package]
+name = "obs-media"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Media I/O primitives for the Rust OBS remake (counterpart of libobs/media-io)"

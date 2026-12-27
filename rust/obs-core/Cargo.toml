@@ -1,0 +1,10 @@
+[package]
+name = "obs-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Core runtime for the Rust OBS remake (counterpart of libobs)"
+
+[dependencies]
+obs-graphics = { path = "../obs-graphics" }
+obs-media = { path = "../obs-media" }

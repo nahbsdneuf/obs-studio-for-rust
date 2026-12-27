@@ -1,0 +1,9 @@
+[package]
+name = "obs-services"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Streaming services for the Rust OBS remake (counterpart of plugins/rtmp-services): Twitch, YouTube and custom RTMP"
+
+[dependencies]
+obs-core = { path = "../obs-core" }

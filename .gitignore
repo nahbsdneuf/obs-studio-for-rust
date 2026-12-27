@@ -49,3 +49,12 @@ build-aux/flatpak-github-action-modified-*
 
 # Exclude CMake build number cache
 /cmake/.CMakeBuildNumber
+
+# Rust remake (Cargo workspace)
+!/Cargo.toml
+!/Cargo.lock
+!/rust
+!/RUST_PORT.md
+!/RUST_PORT_PLAN.md
+/rust/target
+/rust/**/target

@@ -1,0 +1,14 @@
+[package]
+name = "obs-audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Audio devices for the Rust OBS remake: capture source and monitor playback through ffmpeg (ALSA / dshow / avfoundation, or a lavfi virtual input)"
+
+[dependencies]
+obs-core = { path = "../obs-core" }
+obs-media = { path = "../obs-media" }
+
+[dev-dependencies]
+obs-builtin = { path = "../obs-builtin" }
+obs-ffmpeg = { path = "../obs-ffmpeg" }

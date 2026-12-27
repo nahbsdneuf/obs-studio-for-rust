@@ -1,0 +1,16 @@
+[package]
+name = "obs-filters"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Filters and transitions for the Rust OBS remake: chroma key, color correction, crop, scale, mask, gain, noise gate; cut, fade and stinger transitions"
+
+[dependencies]
+obs-capture = { path = "../obs-capture" }
+obs-core = { path = "../obs-core" }
+obs-graphics = { path = "../obs-graphics" }
+obs-media = { path = "../obs-media" }
+
+[dev-dependencies]
+obs-builtin = { path = "../obs-builtin" }
+obs-ffmpeg = { path = "../obs-ffmpeg" }
