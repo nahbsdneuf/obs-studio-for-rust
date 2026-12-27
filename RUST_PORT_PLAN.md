@@ -1,7 +1,7 @@
 # 10-step plan: port OBS Studio to Rust
 
-The C/C++ code in this repository is the reference. The Rust workspace is in
-`rust/`. Each step gives a usable program and builds on the steps before it.
+The original OBS Studio C/C++ code was the reference for each step. It is
+no longer in this repository. The Rust workspace is in `rust/`. Each step gives a usable program and builds on the steps before it.
 
 ## Step 1 - Core runtime and frames (done)
 

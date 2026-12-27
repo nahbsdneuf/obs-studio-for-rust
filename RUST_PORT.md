@@ -1,9 +1,9 @@
 # Rust remake of OBS Studio
 
-This repository keeps the original OBS Studio C/C++ code as the reference.
-The Rust remake lives in `rust/` and builds with Cargo from the repository
-root (`Cargo.toml`). Both builds are independent: CMake does not touch the
-Rust crates, and Cargo does not touch the C code.
+This repository is a Rust-only remake of OBS Studio. The Rust workspace lives
+in `rust/` and builds with Cargo from the repository root (`Cargo.toml`). The
+original OBS Studio C/C++ sources were removed; the Rust crates are the only
+source in the repository.
 
 ## Crates and their C counterparts
 

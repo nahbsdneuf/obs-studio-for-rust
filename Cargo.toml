@@ -1,5 +1,4 @@
-# Rust workspace for the OBS Studio remake.
-# The original C/C++ build lives in the CMake project and is left untouched.
+# Rust-only workspace for the OBS Studio remake.
 [workspace]
 resolver = "2"
 members = ["rust/*"]
