@@ -11,7 +11,7 @@ All source code is in `rust/`. The workspace has 11 crates:
 - `obs-graphics` - math, transforms, software canvas with fast blit paths
 - `obs-builtin` - color/null/tone sources, raw/null encoders, file/null outputs
 - `obs-ui` - native graphical frontend: preview, scenes/sources, mixer, transitions, dialogs, hotkeys
-- `obs-frontend` - `obs` command line frontend: `record`, `stream`, `collection`, `profile`, `audio`, `ui`
+- `obs-frontend` - `obs` command line frontend: `ui` (also runs with no arguments), `record`, `stream`, `collection`, `profile`, `audio`
 - `obs-capture` - screen, window, game, camera, image, text and media sources through `ffmpeg`
 - `obs-audio` - audio devices and monitoring through `ffmpeg`
 - `obs-filters` - filters and scene transitions
@@ -29,3 +29,6 @@ and `rust/README.md` for build and run commands.
 cargo build --release -p obs-frontend
 cargo run --release -p obs-frontend -- ui
 ```
+
+`obs ui` (or `obs.exe` with no arguments, so a double-click works) opens the
+native window.

@@ -28,6 +28,8 @@ USAGE:
     obs profile load <PATH>             Load a profile and show it
     obs audio devices [--input|--output]
                                         List capture and playback devices
+    obs                                 Open the native graphical frontend
+                                        (same as `obs ui`, for a double-click)
     obs ui [OPTIONS]                    Open the native graphical frontend
                                         (desktop window: preview, scenes,
                                         sources, mixer, properties, settings,
@@ -131,13 +133,10 @@ fn main() -> ExitCode {
         Some("profile") => cmd_profile(&args[1..]),
         Some("audio") => cmd_audio(&args[1..]),
         Some("ui") => obs_ui::run(&args[1..]),
-        Some("help") | Some("--help") | Some("-h") | None => {
+        None => obs_ui::run(&[]),
+        Some("help") | Some("--help") | Some("-h") => {
             print!("{HELP}");
-            return if args.is_empty() {
-                ExitCode::from(2)
-            } else {
-                ExitCode::SUCCESS
-            };
+            return ExitCode::SUCCESS;
         }
         Some(other) => Err(format!("unknown command `{other}`; run `obs help`")),
     };

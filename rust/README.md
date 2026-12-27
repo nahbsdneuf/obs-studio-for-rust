@@ -12,7 +12,7 @@ C code, the current state and the remaining work.
 - `obs-filters` - filters (`chroma_key`, `color_correction`, `crop`, `scale`, `mask`, `gain`, `noise_gate`) and scene transitions (`cut`, `fade`, `stinger` with a video file or color)
 - `obs-ffmpeg` - FFmpeg recording, streaming and replay through the `ffmpeg` binary (video + audio): `ffmpeg_recording`, `ffmpeg_stream` (reconnect, delay), `ffmpeg_replay`
 - `obs-services` - streaming services: `twitch`, `youtube`, `rtmp_custom` with presets
-- `obs-ui` - native graphical frontend opened by `obs ui` (`winit` + `softbuffer`, software framebuffer drawn on the CPU; no HTML, server or browser): preview, scenes/sources docks, audio mixer with faders and meters, scene transitions, controls, properties/transform/filter/settings dialogs, hotkeys, record/stream/replay buttons, `--screenshot` PNG output
+- `obs-ui` - native graphical frontend opened by `obs ui` or by `obs` with no arguments (`winit` + `softbuffer`, software framebuffer drawn on the CPU; no HTML, server or browser): preview, scenes/sources docks, audio mixer with faders and meters, scene transitions, controls, properties/transform/filter/settings dialogs, hotkeys, record/stream/replay buttons, `--screenshot` PNG output
 - `obs-frontend` - `obs` command line frontend (real-time `record` and `stream`, `collection` and `profile` save/load, `audio devices`, `ui`, capture flags `--screen`, `--camera`, `--media`, `--image`, `--text`)
 
 ```sh
@@ -35,7 +35,8 @@ cargo run -p obs-frontend -- ui --collection demo.json --settings obs-ui.json
 cargo run -p obs-frontend -- ui --screenshot window.png --ui-dialog settings --collection demo.json
 ```
 
-`obs ui` opens a native OBS-like window (Scenes and Sources on the left,
+`obs ui` (or `obs` with no arguments, so a double-click on `obs.exe` works)
+opens a native OBS-like window (Scenes and Sources on the left,
 preview in the center, Audio Mixer, Scene Transitions and Controls below,
 status bar). Recording, streaming, the replay buffer, hotkeys and all
 settings come from the window and are saved in the settings JSON file.
