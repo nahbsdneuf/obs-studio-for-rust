@@ -167,7 +167,11 @@ fn new_context() -> OBSContext {
 fn cmd_version() -> CmdResult {
     println!("obs-rs {OBS_RUST_VERSION} (Rust remake of OBS Studio)");
     println!("libobs API compatibility: {OBS_API_VERSION}");
-    let ffmpeg = std::env::var("OBS_FFMPEG").unwrap_or_else(|_| "ffmpeg".to_string());
+    let ffmpeg = std::env::var("OBS_FFMPEG")
+        .ok()
+        .filter(|s| !s.is_empty())
+        .or_else(|| obs_core::bundled_tool("ffmpeg"))
+        .unwrap_or_else(|| "ffmpeg".to_string());
     match obs_ffmpeg::ffmpeg_available(&ffmpeg) {
         true => println!("ffmpeg: {ffmpeg} (found)"),
         false => println!("ffmpeg: {ffmpeg} (not found; FFmpeg recording is unavailable)"),

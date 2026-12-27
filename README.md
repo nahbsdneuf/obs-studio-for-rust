@@ -23,7 +23,8 @@ and `rust/README.md` for build and run commands.
 
 ## Build and run
 
-`ffmpeg` must be in `PATH` (or set `OBS_FFMPEG`).
+The installed app has `ffmpeg.exe` and `ffprobe.exe` next to `obs.exe`.
+When you build from source, `ffmpeg` must be in `PATH` (or set `OBS_FFMPEG`).
 
 ```sh
 cargo build --release -p obs-frontend
@@ -32,3 +33,12 @@ cargo run --release -p obs-frontend -- ui
 
 `obs ui` (or `obs.exe` with no arguments, so a double-click works) opens the
 native window.
+
+## Windows installer
+
+The release page has `obs-setup-windows-x86_64.exe`. It installs `obs.exe`,
+`ffmpeg.exe` and `ffprobe.exe` into one folder, adds Start Menu and desktop
+shortcuts, and adds an uninstaller. `obs.exe` also has the app icon.
+
+The installer is built by the release workflow from `installer/obs-setup.iss`
+(Inno Setup 6). The icon is `installer/assets/obs.ico`.

@@ -144,12 +144,13 @@ impl FfmpegSettings {
         s
     }
 
-    /// Executable name for `Command`, resolving the fallback to `ffmpeg`.
-    pub fn executable(&self) -> &str {
-        if self.ffmpeg_bin.is_empty() {
-            "ffmpeg"
+    /// Executable name for `Command`, resolving the fallback to a bundled
+    /// copy next to this executable, else `ffmpeg` from `PATH`.
+    pub fn executable(&self) -> String {
+        if !self.ffmpeg_bin.is_empty() {
+            self.ffmpeg_bin.clone()
         } else {
-            &self.ffmpeg_bin
+            obs_core::bundled_tool("ffmpeg").unwrap_or_else(|| "ffmpeg".to_string())
         }
     }
 

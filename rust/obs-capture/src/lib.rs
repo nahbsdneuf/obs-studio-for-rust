@@ -34,27 +34,27 @@ use obs_core::prelude::*;
 
 pub const MODULE_NAME: &str = "obs_capture";
 
-/// FFmpeg executable: the explicit setting, else `$OBS_FFMPEG`, else
-/// `ffmpeg` from `PATH`.
+/// FFmpeg executable: the explicit setting, else `$OBS_FFMPEG`, else a
+/// bundled copy next to this executable, else `ffmpeg` from `PATH`.
 pub fn ffmpeg_bin(setting: Option<&str>) -> String {
     if let Some(path) = setting.filter(|s| !s.is_empty()) {
         return path.to_string();
     }
     match std::env::var("OBS_FFMPEG") {
         Ok(path) if !path.is_empty() => path,
-        _ => "ffmpeg".to_string(),
+        _ => obs_core::bundled_tool("ffmpeg").unwrap_or_else(|| "ffmpeg".to_string()),
     }
 }
 
-/// ffprobe executable: the explicit setting, else `$OBS_FFPROBE`, else
-/// `ffprobe` from `PATH`.
+/// ffprobe executable: the explicit setting, else `$OBS_FFPROBE`, else a
+/// bundled copy next to this executable, else `ffprobe` from `PATH`.
 pub fn ffprobe_bin(setting: Option<&str>) -> String {
     if let Some(path) = setting.filter(|s| !s.is_empty()) {
         return path.to_string();
     }
     match std::env::var("OBS_FFPROBE") {
         Ok(path) if !path.is_empty() => path,
-        _ => "ffprobe".to_string(),
+        _ => obs_core::bundled_tool("ffprobe").unwrap_or_else(|| "ffprobe".to_string()),
     }
 }
 

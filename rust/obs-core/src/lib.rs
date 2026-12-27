@@ -43,3 +43,21 @@ pub const OBS_RUST_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// libobs API version this base tracks (see `libobs/obs-config.h`).
 pub const OBS_API_VERSION: &str = "33.0.1";
+
+/// Path to a helper program (for example `ffmpeg`) that is installed next to
+/// the running executable. Returns `None` when the program is not there.
+pub fn bundled_tool(name: &str) -> Option<String> {
+    let exe = std::env::current_exe().ok()?;
+    let dir = exe.parent()?;
+    let file = if cfg!(windows) {
+        format!("{name}.exe")
+    } else {
+        name.to_string()
+    };
+    let path = dir.join(file);
+    if path.is_file() {
+        Some(path.to_string_lossy().into_owned())
+    } else {
+        None
+    }
+}

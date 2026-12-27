@@ -20,3 +20,6 @@ obs-services = { path = "../obs-services" }
 obs-graphics = { path = "../obs-graphics" }
 obs-media = { path = "../obs-media" }
 obs-ui = { path = "../obs-ui" }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
