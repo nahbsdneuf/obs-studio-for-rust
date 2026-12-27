@@ -1,0 +1,6 @@
+[package]
+name = "obs-graphics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Math and software canvas for the Rust OBS remake (counterpart of libobs/graphics)"

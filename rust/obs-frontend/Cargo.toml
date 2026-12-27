@@ -1,0 +1,22 @@
+[package]
+name = "obs-frontend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Frontend for the Rust OBS remake (counterpart of the Qt frontend)"
+
+[[bin]]
+name = "obs"
+path = "src/main.rs"
+
+[dependencies]
+obs-builtin = { path = "../obs-builtin" }
+obs-core = { path = "../obs-core" }
+obs-ffmpeg = { path = "../obs-ffmpeg" }
+obs-audio = { path = "../obs-audio" }
+obs-capture = { path = "../obs-capture" }
+obs-filters = { path = "../obs-filters" }
+obs-services = { path = "../obs-services" }
+obs-graphics = { path = "../obs-graphics" }
+obs-media = { path = "../obs-media" }
+obs-ui = { path = "../obs-ui" }

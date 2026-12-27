@@ -1,0 +1,16 @@
+[package]
+name = "obs-ffmpeg"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "FFmpeg recording and streaming output for the Rust OBS remake (counterpart of plugins/obs-ffmpeg)"
+
+[dependencies]
+obs-core = { path = "../obs-core" }
+obs-media = { path = "../obs-media" }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+obs-builtin = { path = "../obs-builtin" }

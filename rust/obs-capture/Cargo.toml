@@ -1,0 +1,16 @@
+[package]
+name = "obs-capture"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Real capture sources for the Rust OBS remake: screen, window, game region, camera, image, text and media through the ffmpeg binary"
+
+[dependencies]
+obs-core = { path = "../obs-core" }
+obs-graphics = { path = "../obs-graphics" }
+obs-media = { path = "../obs-media" }
+
+[dev-dependencies]
+obs-builtin = { path = "../obs-builtin" }
+obs-ffmpeg = { path = "../obs-ffmpeg" }
+obs-audio = { path = "../obs-audio" }

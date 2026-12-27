@@ -1,0 +1,19 @@
+[package]
+name = "obs-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Native graphical frontend for the Rust OBS remake (winit window, software framebuffer; counterpart of the Qt frontend)"
+
+[dependencies]
+obs-core = { path = "../obs-core" }
+obs-graphics = { path = "../obs-graphics" }
+obs-media = { path = "../obs-media" }
+obs-builtin = { path = "../obs-builtin" }
+obs-ffmpeg = { path = "../obs-ffmpeg" }
+obs-audio = { path = "../obs-audio" }
+obs-capture = { path = "../obs-capture" }
+obs-filters = { path = "../obs-filters" }
+obs-services = { path = "../obs-services" }
+winit = "0.29"
+softbuffer = "0.4"

@@ -1,0 +1,10 @@
+# Rust workspace for the OBS Studio remake.
+# The original C/C++ build lives in the CMake project and is left untouched.
+[workspace]
+resolver = "2"
+members = ["rust/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-or-later"
